@@ -1,0 +1,539 @@
+/* ---------- Colors and fonts ---------- */
+:root {
+  --white: #ffffff;
+  --black: #0a0a0a;
+  --grey: #6b6b6b;
+  --light-grey: #a3a3a3;
+  --soft: #f5f5f5;
+  --line: #e8e8e8;
+  --yellow: #ffc800;
+
+  --font: "DM Sans", Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--black);
+  background: var(--white);
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+a {
+  color: var(--black);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Small helpers used in a few places */
+.grey {
+  color: var(--light-grey);
+}
+
+.underline {
+  border-bottom: 3px solid var(--yellow);
+}
+
+/* .dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background: var(--yellow);
+  margin-right: 8px;
+} */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-small {
+  padding: 8px 18px;
+  font-size: 15px;
+}
+
+.btn-black {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-black:hover {
+  background: #2a2a2a;
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.btn-yellow:hover {
+  background: #ffd633;
+}
+
+.btn-outline {
+  border-color: var(--line);
+  color: var(--black);
+}
+
+.btn-outline:hover {
+  background: var(--soft);
+}
+
+/* Outline button for the dark contact box */
+.btn-outline-light {
+  border-color: #444444;
+  color: var(--white);
+}
+
+.btn-outline-light:hover {
+  background: #222222;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+ 
+.logo {
+  font-weight: 700;
+  font-size: 19px;
+  text-decoration: none;
+  
+} 
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav-links a:not(.btn) {
+  color: var(--grey);
+}
+
+.nav-links a:not(.btn):hover {
+  color: var(--black);
+}
+
+/* Menu button only shows on small screens */
+.menu-btn {
+  display: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--black);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 70px 0 50px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 46px;
+}
+
+/* Second line of the big heading sits on its own row */
+.hero h1 .grey {
+  display: block;
+}
+
+.intro {
+  color: var(--grey);
+  font-size: 18px;
+  max-width: 480px;
+  margin-top: 20px;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #333333;
+}
+
+.hero-card {
+  background: var(--black);
+  color: var(--white);
+  border: 3px solid var(--yellow);
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 50px rgba(255, 200, 0, 0.25);
+}
+
+.hero-card-small {
+  color: var(--light-grey);
+}
+
+.hero-card-name {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-card-chip {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 700;
+  padding: 2px 10px;
+  margin: 10px 0 16px;
+}
+
+.hero-card-text {
+  color: #d4d4d4;
+  font-size: 15px;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  padding: 10px 0 50px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-number {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-label {
+  color: var(--grey);
+  font-size: 15px;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 60px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Small uppercase label above each heading */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 10px;
+}
+
+.section h2 {
+  font-size: 34px;
+  margin-bottom: 28px;
+}
+
+.text {
+  max-width: 680px;
+  color: var(--grey);
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+/* Grey rounded box, used for stack, jobs, projects and education */
+.box {
+  background: var(--soft);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.box h3 {
+  font-size: 18px;
+}
+
+.pills {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pills li {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 14px;
+}
+
+.date {
+  font-size: 14px;
+  color: var(--grey);
+}
+
+/* ---------- Tech stack ---------- */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stack-grid h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+/* ---------- AI ---------- */
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.ai-grid p {
+  color: var(--grey);
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+/* ---------- Experience ---------- */
+.job {
+  margin-bottom: 16px;
+}
+
+.job-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.job-head h3 {
+  font-size: 20px;
+}
+
+.job-head .date {
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 14px;
+  align-self: flex-start;
+}
+
+.job-company {
+  color: var(--grey);
+}
+
+.job-list {
+  padding-left: 20px;
+  margin: 16px 0;
+  color: #333333;
+}
+
+.job-list li {
+  margin-bottom: 6px;
+}
+
+/* ---------- Projects ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project p {
+  color: var(--grey);
+  font-size: 15px;
+}
+
+/* Push the link to the bottom so all cards line up */
+.project a {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+/* ---------- Education ---------- */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.edu-grid h3 {
+  margin: 6px 0 4px;
+}
+
+.grade {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* ---------- Contact ---------- */
+.contact-box {
+  background: var(--black);
+  color: var(--white);
+  border-radius: 24px;
+  padding: 50px 40px;
+}
+
+.contact-box .eyebrow {
+  color: var(--yellow);
+}
+
+.contact-box h2 {
+  margin-bottom: 14px;
+}
+
+.contact-text {
+  color: #d4d4d4;
+  font-size: 17px;
+  max-width: 560px;
+}
+
+.contact-text a {
+  color: var(--yellow);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  color: var(--grey);
+  font-size: 14px;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-grid,
+  .project-grid,
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  /* Links are hidden until the Menu button adds the "open" class */
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 10px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+  .hero {
+    padding: 40px 0 30px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .section h2 {
+    font-size: 28px;
+  }
+
+  .stack-grid,
+  .project-grid,
+  .ai-grid,
+  .edu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-box {
+    padding: 36px 24px;
+  }
+}
